@@ -15,7 +15,7 @@ export default function AuthCallback() {
       const params = new URLSearchParams(window.location.search)
       const code = params.get('code')
       const tokenHash = params.get('token_hash')
-      const rawType = params.get('type')
+      const rawType = params.get('type') || new URLSearchParams(window.location.hash.replace(/^#/, '')).get('type')
       const type = rawType === 'signup' || rawType === 'email' || rawType === 'recovery' ? rawType : null
       const urlError = params.get('error_description') || params.get('error')
 
