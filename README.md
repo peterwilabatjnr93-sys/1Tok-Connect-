@@ -1,33 +1,45 @@
-# 1Tok Connect
+# Toks.Live
 
-1Tok Connect is a Next.js 15 + Supabase community platform for Papua New Guinea and the world.
+Toks.Live is a Next.js 15 + Supabase social entertainment platform for Papua New Guinea and a worldwide audience.
 
-## Current app foundation
-- Email/password account registration and login through Supabase Auth
-- Member profiles and public profile discovery
-- Public text posts, likes and comments
-- Business directory pages
-- Private dating profile editor with an 18+ age check
-- Private conversation creation and text messaging
-- Live-session listings
+## Implemented in the app
 
-## Supabase
-The application uses the configured Supabase project through `lib/supabase.ts`. Only a Supabase publishable key or legacy anon key belongs in browser code. Never add a service-role or secret key to this repository.
+- Email/password registration, login, confirmation and password-reset flows
+- Member profiles and profile-picture uploads
+- Social feed with image/video posts, likes, comments, reposts and sharing
+- Discover search for members and creators
+- Music and entertainment discovery sections
+- Private conversations and text messaging
+- LIVE room listings, host camera/microphone capture, WebRTC host-to-viewer streaming, room chat and shareable invitations
+- Virtual LIVE gift catalogue, coin-wallet ledger, gift transactions, realtime gift events and animated in-room gift effects
+- Private founder credit in the account/profile area
 
-The public schema already has row-level security enabled and policies for profiles, posts, likes, comments, business pages, dating profiles, conversations, messages and live listings.
+## Supabase configuration
+
+The app uses the Supabase project configured in `lib/supabase.ts`. Browser code must use only the publishable key (or legacy anon key); never commit a service-role key or other secret.
+
+The current Supabase project has the `avatars` and `post-media` Storage buckets configured, with authenticated users restricted to their own upload folders. The `supabase_realtime` publication includes live chat, live participants, WebRTC signalling and gift transactions.
+
+For a new environment, apply the database migrations/schema and recreate these buckets and RLS policies before testing uploads. Check the Storage bucket limits and allowed MIME types against the app's upload validation.
 
 ## Deploy to Vercel
-1. Import the GitHub repository `peterwilabatjnr93-sys/1Tok-Connect-` into Vercel, or confirm the existing Vercel project is linked to this repository.
-2. Keep the framework preset as Next.js and use the default build command `npm run build`.
-3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in Vercel Project Settings → Environment Variables. The example file uses a placeholder only.
-4. In Supabase Authentication URL Configuration, set the production Site URL and add the Vercel deployment URL to Redirect URLs.
-5. Deploy and test registration, email confirmation, sign-in, profile updates, feed posting, comments, likes, business pages and messaging.
 
-## Not yet production-complete
-- Image/video uploads require a configured Supabase Storage bucket and carefully scoped storage policies.
-- Actual live video requires a streaming provider and server-side token generation.
-- Dating discovery/matching is intentionally not public; the current RLS rules keep dating profiles private.
-- Payments, subscriptions, creator payouts, ad monetisation, moderation operations, privacy policy, terms and legal review still need setup.
-- Test on mobile devices and run a production security review before public promotion.
+1. Import `peterwilabatjnr93-sys/1Tok-Connect-` into Vercel and select the Next.js framework preset.
+2. Use `npm run build` as the build command.
+3. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in Vercel Project Settings → Environment Variables. Use `.env.example` as the template; never use a service-role key in a browser variable.
+4. In Supabase Authentication → URL Configuration, set the production Site URL and add the exact Vercel production and preview callback URLs that you intend to use.
+5. Deploy, then test account confirmation, login/logout, password reset, uploads, feed playback, messaging and LIVE from two separate devices.
 
-This repository is a working foundation, not a claim that all production services or monetisation are already live.
+## Important launch limitations
+
+- LIVE video currently uses browser WebRTC with public STUN servers. It is host-to-viewer streaming, not a multi-host stage. Some mobile carriers, corporate networks and restrictive NATs require a TURN relay; no TURN service is configured yet. Camera/microphone require HTTPS and user permission.
+- Gift coins are an in-app ledger only. No real-money coin purchases, payment processor, creator cash-out or payout verification is connected. The current creator-earnings credit is a placeholder accounting rule, not withdrawable money.
+- Storage upload is configured for posts and avatars. Review moderation, retention, reporting and takedown workflows before opening public uploads at scale.
+- Search currently covers member/creator profile discovery; a licensed worldwide music catalogue and third-party entertainment-video catalogue are not connected.
+- Dating is not a public matching product; keep it private until the product, age assurance, safety and legal requirements are reviewed.
+- Privacy policy, terms, community standards, moderation operations, regional legal review and a production security review are still required.
+- A passing GitHub build verifies compilation only. It does not prove production deployment or real-device functionality.
+
+## Build checks
+
+GitHub Actions runs `npm run build` on pushes and pull requests to `main`. See the [Actions history](https://github.com/peterwilabatjnr93-sys/1Tok-Connect-/actions) for the latest result.
