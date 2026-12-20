@@ -67,3 +67,19 @@
  .tiktok-action-rail{right:8px;bottom:20px;gap:13px}
  .tiktok-action-rail button span{width:39px;height:39px}
 }
+
+
+/* Toks.Live mobile bottom navigation: quick access to friends and uploads */
+.mobile-bottom-nav{display:none}
+@media(max-width:680px){
+ .mobile-bottom-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #dce5f0;box-shadow:0 -5px 22px rgba(24,43,70,.10);backdrop-filter:blur(14px)}
+ .mobile-bottom-nav button,.mobile-bottom-nav a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;color:#52647d;text-decoration:none;padding:2px 0;font:inherit;cursor:pointer}
+ .mobile-bottom-nav span{font-size:21px;line-height:25px;font-weight:800}
+ .mobile-bottom-nav small{font-size:9px;line-height:12px;font-weight:700}
+ .mobile-bottom-nav .mobile-upload-button span{display:grid;place-items:center;width:43px;height:43px;margin-top:-21px;border:3px solid #fff;border-radius:50%;background:#1767c8;color:#fff;font-size:30px;line-height:1;box-shadow:0 3px 12px rgba(23,103,200,.35)}
+ .mobile-bottom-nav .mobile-upload-button small{color:#1767c8}
+ .app-shell{padding-bottom:76px}
+ .tiktok-mode .demo-video-feed{height:calc(100svh - 286px)}
+ .tiktok-mode .tiktok-video-card{height:calc(100svh - 286px)}
+ .tiktok-mode .video-post .feed-video{max-height:calc(100svh - 310px)}
+}
