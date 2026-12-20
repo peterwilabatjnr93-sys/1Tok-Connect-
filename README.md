@@ -1,30 +1,33 @@
 # 1Tok Connect
 
-**One World. One Connection.**
-
-1Tok Connect is a global community platform for sharing stories, discovering cultures, meeting people and supporting businesses.
+1Tok Connect is a Next.js 15 + Supabase community platform for Papua New Guinea and the world.
 
 ## Current app foundation
-- Next.js 15 + React 19
-- Supabase email/password authentication
-- Public community feed with post creation and likes
-- Search across feed text, authors and countries
-- Responsive mobile and desktop layout
-- Supabase Row Level Security on public data tables
-- Private dating profile, conversations, messages, LIVE-session and business-page tables prepared in the separate 1Tok Connect database
+- Email/password account registration and login through Supabase Auth
+- Member profiles and public profile discovery
+- Public text posts, likes and comments
+- Business directory pages
+- Private dating profile editor with an 18+ age check
+- Private conversation creation and text messaging
+- Live-session listings
 
-## Local setup
-1. Use Node.js 22 or newer.
-2. Copy .env.example to .env.local.
-3. Add the 1Tok Connect Supabase URL and publishable key (legacy anon key is supported by the current variable name).
-4. Run npm install, then npm run dev.
+## Supabase
+The application uses the configured Supabase project through `lib/supabase.ts`. Only a Supabase publishable key or legacy anon key belongs in browser code. Never add a service-role or secret key to this repository.
 
-## Environment
-- NEXT_PUBLIC_SUPABASE_URL
-- NEXT_PUBLIC_SUPABASE_ANON_KEY (use the project's publishable key value here; never use a service-role or secret key in a browser app)
+The public schema already has row-level security enabled and policies for profiles, posts, likes, comments, business pages, dating profiles, conversations, messages and live listings.
 
-## Not yet production-ready
-Photo/video uploads, realtime private messaging UI, LIVE video provider integration, dating discovery and age/identity verification, moderation operations, payment/creator monetization, legal/privacy pages, and full end-to-end security testing still need implementation. Dating access must remain adult-only and separate from public profiles.
+## Deploy to Vercel
+1. Import the GitHub repository `peterwilabatjnr93-sys/1Tok-Connect-` into Vercel, or confirm the existing Vercel project is linked to this repository.
+2. Keep the framework preset as Next.js and use the default build command `npm run build`.
+3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in Vercel Project Settings → Environment Variables. The example file uses a placeholder only.
+4. In Supabase Authentication URL Configuration, set the production Site URL and add the Vercel deployment URL to Redirect URLs.
+5. Deploy and test registration, email confirmation, sign-in, profile updates, feed posting, comments, likes, business pages and messaging.
 
-## Deployment
-Connect this repository to Vercel, set the two public Supabase environment variables, deploy a preview, and test authentication and posting before promoting to production. A successful deployment is not the same as a completed global social platform.
+## Not yet production-complete
+- Image/video uploads require a configured Supabase Storage bucket and carefully scoped storage policies.
+- Actual live video requires a streaming provider and server-side token generation.
+- Dating discovery/matching is intentionally not public; the current RLS rules keep dating profiles private.
+- Payments, subscriptions, creator payouts, ad monetisation, moderation operations, privacy policy, terms and legal review still need setup.
+- Test on mobile devices and run a production security review before public promotion.
+
+This repository is a working foundation, not a claim that all production services or monetisation are already live.
