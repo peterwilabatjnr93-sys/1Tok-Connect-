@@ -24,9 +24,10 @@
 
 
 /* TikTok-style watch screen: full-height clips with creator actions on top */
-.tiktok-mode .app-layout{display:block;max-width:900px;padding:10px 12px 20px}
-.tiktok-mode .sidebar,.tiktok-mode .rightbar,.tiktok-mode .hero,.tiktok-mode .section-title,.tiktok-mode .feed-tabs,.tiktok-mode .composer{display:none!important}
-.tiktok-mode .content{width:100%;max-width:760px;margin:0 auto}
+.tiktok-mode .app-layout{display:grid;grid-template-columns:176px minmax(0,1fr);gap:18px;max-width:1240px;padding:10px 18px 20px}
+.tiktok-mode .sidebar{display:flex!important;position:sticky;top:84px;height:calc(100vh - 100px);min-height:0}
+.tiktok-mode .rightbar,.tiktok-mode .hero,.tiktok-mode .section-title,.tiktok-mode .feed-tabs,.tiktok-mode .composer{display:none!important}
+.tiktok-mode .content{width:100%;max-width:760px;margin:0 auto;min-width:0}
 .tiktok-mode .feed{margin:0}
 .tiktok-mode .starter-channel{margin:0}
 .tiktok-mode .starter-channel>.section-title{display:flex!important;color:#fff;background:#080d1d;padding:12px 14px 4px;margin:0}
@@ -53,12 +54,15 @@
 .tiktok-action-rail button.is-liked span{color:#ff4f82}
 .tiktok-action-rail button small{font-size:9px;font-weight:800}
 @media(max-width:680px){
- .tiktok-mode .app-layout{padding:0}
+ .tiktok-mode .app-layout{display:flex;flex-direction:column;gap:0;padding:0}
+ .tiktok-mode .sidebar{position:static;top:auto;height:auto;min-height:0;overflow-x:auto;display:flex!important;flex-direction:row;align-items:center;gap:5px;padding:7px 9px;background:#fff;border-bottom:1px solid #e5eaf1}
+ .tiktok-mode .welcome-mini,.tiktok-mode .create-button,.tiktok-mode .nav-caption,.tiktok-mode .sidebar-foot{display:none!important}
+ .tiktok-mode .sidebar .nav-link{display:flex;flex:0 0 auto;white-space:nowrap;padding:8px 10px;font-size:10px}
  .tiktok-mode .content{max-width:none}
  .tiktok-mode .starter-channel>.section-title{padding:9px 12px 3px}
  .tiktok-mode .demo-category-tabs{padding:7px 10px 10px}
- .tiktok-mode .demo-video-feed{height:calc(100svh - 160px);min-height:400px;border-radius:0}
- .tiktok-mode .tiktok-video-card{height:calc(100svh - 160px);min-height:400px}
+ .tiktok-mode .demo-video-feed{height:calc(100svh - 230px);min-height:320px;border-radius:0}
+ .tiktok-mode .tiktok-video-card{height:calc(100svh - 230px);min-height:320px}
  .tiktok-video-info{left:12px;right:76px;bottom:14px}
  .tiktok-action-rail{right:8px;bottom:20px;gap:13px}
  .tiktok-action-rail button span{width:39px;height:39px}
