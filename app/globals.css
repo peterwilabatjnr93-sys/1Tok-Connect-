@@ -145,3 +145,10 @@
  .tiktok-mode .mobile-bottom-nav .mobile-upload-button small{color:#8fc5ff}
  .tiktok-mode .mobile-bottom-nav .mobile-upload-button span{border-color:#05080f}
 }
+
+/* Keep the watch screen clear: replace the full search bar with one search icon and hide feed category headings. */
+.feed-search-icon{display:none}
+.tiktok-mode .searchbox{display:none!important}
+.tiktok-mode .feed-search-icon{display:inline-grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:25px;line-height:1}
+.tiktok-mode .demo-category-tabs{display:none!important}
+@media(max-width:680px){.tiktok-mode .feed-search-icon{width:36px;height:36px;flex-basis:36px;font-size:23px}}
