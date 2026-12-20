@@ -47,6 +47,24 @@ export default function Home(){
  ];
  const demoCategories=['All','Rugby','Wrestling','Sports','Kids learning','Music & culture','Adult learning'];
  const filteredDemoVideos=demoCategory==='All'?demoVideos:demoVideos.filter(v=>v.category===demoCategory);
+ useEffect(()=>{
+  const root=document.querySelector('.demo-video-feed');
+  if(!root)return;
+  const videos=Array.from(root.querySelectorAll('video')) as HTMLVideoElement[];
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    const video=entry.target as HTMLVideoElement;
+    if(entry.isIntersecting&&entry.intersectionRatio>=0.65){
+     videos.forEach(other=>{if(other!==video)other.pause()});
+     video.muted=!soundEnabled;
+     const attempt=video.play();
+     if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>say('Tap the video to start playback.'));
+    }else video.pause();
+   });
+  },{root,threshold:[0.25,0.65,0.9]});
+  videos.forEach(video=>{video.muted=!soundEnabled;observer.observe(video)});
+  return()=>{observer.disconnect();videos.forEach(video=>video.pause())};
+ },[tab,feedMode,demoCategory,soundEnabled]);
  const visible=posts.filter(p=>{const matchesSearch=((p.caption||p.body||'')+' '+(p.profile?.display_name||'')+' '+(p.profile?.country||'')).toLowerCase().includes(search.toLowerCase());const matchesMode=feedMode==='Videos'?p.media_type==='video':feedMode==='Photos'?p.media_type==='image':feedMode==='Text'?(!p.media_url||p.media_type==='text'):true;return matchesSearch&&matchesMode})
  return <main className={'app-shell '+(tab==='Home'&&feedMode==='Videos'&&!mediaFile?'tiktok-mode':'')}>
  <header className="topbar"><a className="brand" href="#"><i>TL</i><span>Toks<b>.Live</b><small>WATCH · CONNECT · ENJOY</small></span></a><div className="searchbox"><span aria-hidden="true">⌕</span><input aria-label="Search Toks.Live" placeholder="Search people, posts, music, artists..." value={search} onChange={e=>setSearch(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){nav('Discover');discover()}}}/><button type="button" onClick={()=>{nav('Discover');discover()}}>Search</button></div><div className="top-actions">{user?<><span className="signed-in">{profile?.display_name||user.email}</span><button className="ghost" onClick={logout}>Log out</button></>:<><button className="ghost" onClick={()=>{setMode('Log in');setAuth(true)}}>Log in</button><button className="join" onClick={()=>{setMode('Create account');setAuth(true)}}>Join free</button></>}</div></header>
