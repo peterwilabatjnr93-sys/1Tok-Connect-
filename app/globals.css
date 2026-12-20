@@ -83,3 +83,6 @@
  .tiktok-mode .tiktok-video-card{height:calc(100svh - 286px)}
  .tiktok-mode .video-post .feed-video{max-height:calc(100svh - 310px)}
 }
+
+
+.selected-media{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1 1 100%;padding:9px 11px;border:1px solid #dce8f7;border-radius:9px;background:#f5f9ff;color:#385778;font-size:11px}.selected-media span{overflow-wrap:anywhere}.selected-media button{flex:0 0 auto;border:0;border-radius:7px;padding:7px 10px;background:#e8eef7;color:#34506e;font-size:10px;font-weight:700;cursor:pointer}
