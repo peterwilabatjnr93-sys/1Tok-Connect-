@@ -18,9 +18,11 @@ export default function FriendsPage(){
   if(error){setMessage(error.message);return}
   const rows=(req||[]) as RequestRow[];setRequests(rows)
   const excluded=new Set([u.id,...rows.flatMap(x=>[x.sender_id,x.receiver_id])]);
+  const {data:ownProfile}=await supabase.from('profiles').select('country').eq('id',u.id).maybeSingle();
+  const myCountry=(ownProfile?.country||'').toLowerCase();
   const {data:suggested}=await supabase.from('profiles').select('id,display_name,username,country,bio').neq('id',u.id).order('created_at',{ascending:false}).limit(40);
   const candidates=(suggested||[]).filter((p:any)=>!excluded.has(p.id)) as Person[];
-  candidates.sort((a,b)=>Number((b.country||'').toLowerCase()===(u.user_metadata?.country||'').toLowerCase())-Number((a.country||'').toLowerCase()===(u.user_metadata?.country||'').toLowerCase()));
+  candidates.sort((a,b)=>Number(!!myCountry&&(b.country||'').toLowerCase()===myCountry)-Number(!!myCountry&&(a.country||'').toLowerCase()===myCountry));
   setSuggestions(candidates.slice(0,8));
   const ids=Array.from(new Set(rows.filter(x=>x.status==='accepted').flatMap(x=>[x.sender_id,x.receiver_id]).filter(id=>id!==u.id)))
   const incomingIds=rows.filter(x=>x.status==='pending'&&x.receiver_id===u.id).map(x=>x.sender_id)
