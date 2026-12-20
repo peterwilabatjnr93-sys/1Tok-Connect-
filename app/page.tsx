@@ -69,6 +69,13 @@ export default function Home(){
   videos.forEach(video=>{video.muted=!soundEnabled;observer.observe(video)});
   return()=>{observer.disconnect();videos.forEach(video=>video.pause())};
  },[tab,feedMode,demoCategory,soundEnabled]);
+ useEffect(()=>{
+  if(!supabase||!activeLive)return;
+  const channel=supabase.channel('live-room-'+activeLive.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'live_session_messages',filter:'session_id=eq.'+activeLive.id},payload=>{
+   setLiveMessages(current=>current.some(m=>m.id===payload.new.id)?current:[...current,payload.new]);
+  }).subscribe();
+  return()=>{supabase.removeChannel(channel)};
+ },[activeLive?.id]);
  const visible=posts.filter(p=>{const matchesSearch=((p.caption||p.body||'')+' '+(p.profile?.display_name||'')+' '+(p.profile?.country||'')).toLowerCase().includes(search.toLowerCase());const matchesMode=feedMode==='Videos'?p.media_type==='video':feedMode==='Photos'?p.media_type==='image':feedMode==='Text'?(!p.media_url||p.media_type==='text'):true;return matchesSearch&&matchesMode})
  return <main className={'app-shell '+(tab==='Home'&&feedMode==='Videos'&&!mediaFile?'tiktok-mode':'')}>
  <header className="topbar"><a className="brand" href="#"><i>TL</i><span>Toks<b>.Live</b><small>WATCH · CONNECT · ENJOY</small></span></a><div className="searchbox"><span aria-hidden="true">⌕</span><input aria-label="Search Toks.Live" placeholder="Search people, posts, music, artists..." value={search} onChange={e=>setSearch(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){nav('Discover');discover()}}}/><button type="button" onClick={()=>{nav('Discover');discover()}}>Search</button></div><div className="top-actions">{user?<><span className="signed-in">{profile?.display_name||user.email}</span><button className="ghost" onClick={logout}>Log out</button></>:<><button className="ghost" onClick={()=>{setMode('Log in');setAuth(true)}}>Log in</button><button className="join" onClick={()=>{setMode('Create account');setAuth(true)}}>Join free</button></>}</div></header>
