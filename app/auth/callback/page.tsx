@@ -16,7 +16,7 @@ export default function AuthCallback() {
       const code = params.get('code')
       const tokenHash = params.get('token_hash')
       const rawType = params.get('type')
-      const type = rawType === 'signup' || rawType === 'email' ? rawType : null
+      const type = rawType === 'signup' || rawType === 'email' || rawType === 'recovery' ? rawType : null
       const urlError = params.get('error_description') || params.get('error')
 
       if (urlError) {
@@ -46,8 +46,8 @@ export default function AuthCallback() {
       }
 
       if (active) {
-        setMessage('Email confirmed successfully. Opening 1Tok Connect…')
-        router.replace('/')
+        setMessage(type === 'recovery' ? 'Password reset link verified. Opening password reset…' : 'Email confirmed successfully. Opening 1Tok Connect…')
+        router.replace(type === 'recovery' ? '/reset-password' : '/')
       }
     }
 
