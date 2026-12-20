@@ -38,7 +38,7 @@
 .tiktok-mode .demo-category-tabs button.selected{background:#1767c8;border-color:#1767c8;color:#fff}
 .tiktok-mode .demo-video-feed{height:calc(100svh - 174px);min-height:420px;overflow-y:auto;scroll-snap-type:y mandatory;background:#080d1d;border-radius:14px}
 .tiktok-mode .tiktok-video-card{height:calc(100svh - 174px);min-height:420px;max-height:900px;position:relative;display:flex;align-items:center;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always;margin:0;padding:0;border-radius:0;background:#080d1d;overflow:hidden}
-.tiktok-mode .tiktok-video-card .tiktok-video{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;min-height:0;aspect-ratio:auto;object-fit:contain;margin:0;border-radius:0;background:#000}
+.tiktok-mode .tiktok-video-card .tiktok-video{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;min-height:0;aspect-ratio:auto;object-fit:cover;margin:0;border-radius:0;background:#000}
 .tiktok-video-info{position:absolute;left:14px;right:86px;bottom:18px;z-index:3;display:grid;gap:8px;color:#fff;text-shadow:0 1px 4px #000}
 .tiktok-creator{display:flex;align-items:center;gap:9px}
 .tiktok-creator .mini-avatar{width:34px;height:34px;border:2px solid #fff}
