@@ -12,3 +12,12 @@
 
 /* Immersive Toks.Live vertical video feed */
 .video-post{overflow:hidden;background:#080d1d;color:#fff;border:0;padding:12px;margin-bottom:16px}.video-post .post-author{color:#fff}.video-post .post-author small,.video-post .post-body,.video-post .post-counts{color:#d5dfed}.video-post .post-body{margin:8px 0}.video-post .feed-video{display:block;width:100%;max-width:520px;height:min(72svh,760px);min-height:380px;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:12px;margin:10px auto}.video-post .post-actions{border-top:1px solid #ffffff2a;margin-top:8px}.video-post .post-actions button{color:#fff}.video-post .post-actions .liked{color:#ff6b91}.video-post .post-counts{border-color:#ffffff2a}@media(max-width:680px){.video-post{padding:8px;border-radius:12px}.video-post .feed-video{width:100%;height:calc(100svh - 250px);min-height:420px;max-height:760px;border-radius:10px;object-fit:cover}.video-post .post-actions{gap:12px}.video-post .post-actions button{font-size:10px}}
+
+.demo-category-tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 0 10px;margin:0 0 12px;scrollbar-width:thin}
+.demo-category-tabs button{flex:0 0 auto;border:1px solid #dce5f0;background:#fff;color:#52647d;border-radius:20px;padding:8px 12px;font-size:10px;font-weight:800;white-space:nowrap}
+.demo-category-tabs button.selected{background:#1767c8;color:#fff;border-color:#1767c8}
+.starter-channel{margin-top:18px}
+.starter-channel .section-title{margin-bottom:8px}
+.video-credit{line-height:1.6;color:#c8d4e5!important}
+.video-credit a{color:#8fc2ff;text-decoration:underline}
+.demo-video-feed .video-post{margin-bottom:18px}
