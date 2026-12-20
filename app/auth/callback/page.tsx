@@ -1,17 +1,17 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 
 export default function AuthCallback() {
   const router = useRouter()
-  const params = useSearchParams()
   const [message, setMessage] = useState('Confirming your email address…')
 
   useEffect(() => {
     let active = true
     async function confirm() {
+      const params = new URLSearchParams(window.location.search)
       const token_hash = params.get('token_hash')
       const rawType = params.get('type')
       const type = rawType === 'signup' || rawType === 'email' ? rawType : null
@@ -39,7 +39,7 @@ export default function AuthCallback() {
       if (active) setMessage(error?.message || 'We could not confirm this email. Please request a new confirmation email.')
     })
     return () => { active = false }
-  }, [params, router])
+  }, [router])
 
   return <main style={{minHeight:'100vh',display:'grid',placeItems:'center',padding:24,background:'#f4f7fb',fontFamily:'Arial,sans-serif'}}>
     <section style={{maxWidth:440,width:'100%',padding:28,borderRadius:16,background:'#fff',boxShadow:'0 8px 32px rgba(20,40,80,.08)',textAlign:'center'}}>
