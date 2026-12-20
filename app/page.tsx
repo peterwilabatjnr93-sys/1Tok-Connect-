@@ -57,20 +57,21 @@ export default function Home(){
  const demoCategories=['All','Rugby','Wrestling','Sports','Kids learning','Music & culture','Adult learning'];
  const filteredDemoVideos=demoCategory==='All'?demoVideos:demoVideos.filter(v=>v.category===demoCategory);
  useEffect(()=>{
-  const root=document.querySelector('.demo-video-feed');
-  if(!root)return;
-  const videos=Array.from(root.querySelectorAll('video')) as HTMLVideoElement[];
+  const immersive=document.querySelector('.tiktok-mode');
+  if(!immersive)return;
+  const videos=Array.from(immersive.querySelectorAll('video.feed-video')) as HTMLVideoElement[];
+  if(!videos.length)return;
   const observer=new IntersectionObserver(entries=>{
    entries.forEach(entry=>{
     const video=entry.target as HTMLVideoElement;
-    if(entry.isIntersecting&&entry.intersectionRatio>=0.65){
+    if(entry.isIntersecting&&entry.intersectionRatio>=0.6){
      videos.forEach(other=>{if(other!==video)other.pause()});
      video.muted=!soundEnabled;
      const attempt=video.play();
      if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>say('Tap the video to start playback.'));
     }else video.pause();
    });
-  },{root,threshold:[0.25,0.65,0.9]});
+  },{threshold:[0.25,0.6,0.9]});
   videos.forEach(video=>{video.muted=!soundEnabled;observer.observe(video)});
   return()=>{observer.disconnect();videos.forEach(video=>video.pause())};
  },[tab,feedMode,demoCategory,soundEnabled]);
